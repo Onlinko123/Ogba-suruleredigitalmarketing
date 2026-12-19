@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Seat Request Is In | Fees &amp; Next Class Dates | Onlinko Academy</title>
+<meta name="theme-color" content="#3d0763">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ================= EDIT THESE SETTINGS ================= -->
+<script>
+const CONFIG = {
+  PAYSTACK_PUBLIC_KEY: "pk_live_5cdc44a02f4f89b199c3a3b7c50e60e57cb317e9",
+  META_PIXEL_ID: "1676203073284000",
+  WHATSAPP: "2347088866333",
+  PASS_FEE_TO_BUYER: false,          // false = you absorb the Paystack fee (₦1,720 on ₦100,000)
+
+  // Prices (naira)
+  PRICE_WEEKDAY: 100000,
+  PRICE_WEEKEND: 150000,
+  PRICE_ONLINE: 50000,
+  ONLINE_LINK: "https://onlinko.studyplace.store/course/5-day-physical-training-digital-marketing-training-in-lagos",
+
+  // WEEKDAY: a new 5-day class starts on the first Monday of every month
+  // and on the last Monday whose Friday is still in the same month. Dates update by themselves.
+  WEEKDAY_FIRST_DATE: "2027-01-04",  // no weekday classes are shown before this date
+  WEEKDAY_SKIP: [],                  // start dates to cancel, e.g. ["2027-03-22"]
+  WEEKDAY_SHOW: 3,                   // how many upcoming weekday classes to list
+
+  // WEEKEND: 5 Saturdays per class, one free Saturday between classes. Dates update by themselves.
+  WEEKEND_FIRST_DATE: "2027-01-23",
+  WEEKEND_SKIP: ["2027-02-06"],      // Saturdays with no class (election day 6 Feb 2027)
+  WEEKEND_GAP: 1,                    // free Saturdays between classes
+  WEEKEND_SHOW: 2,
+
+  // Public holidays: a class week that includes one gets a note
+  HOLIDAYS: {
+    "2027-01-01":"New Year's Day","2027-01-16":"Presidential election day","2027-02-06":"Governorship election day",
+    "2027-03-26":"Good Friday","2027-03-29":"Easter Monday","2027-05-01":"Workers' Day","2027-06-12":"Democracy Day",
+    "2027-10-01":"Independence Day","2027-12-25":"Christmas Day","2027-12-26":"Boxing Day"
+  }
+};
+</script>
+<!-- ======================================================= -->
+
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',CONFIG.META_PIXEL_ID);fbq('track','PageView');
+function track(e,d,o){try{fbq('track',e,d||{},o||{});}catch(x){}}
+</script>
+<script src="https://js.paystack.co/v2/inline.js"></script>
+<style>
+:root{--p:#3d0763;--p2:#540982;--p3:#6d1fa6;--pl:#f5effb;--g:#ffc03f;--ink:#160d22;--mut:#5c5270;--line:#e8e0f1;--ok:#15803d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+p{margin:0 0 12px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:var(--p);color:#fff}
+header .wrap{height:62px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none}.logo span{color:var(--g)}
+.hero{background:linear-gradient(160deg,var(--p),#25043d);color:#fff;padding:44px 0 90px;text-align:center}
+.tick{width:68px;height:68px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 16px}
+.hero h1{font-size:clamp(28px,4.6vw,44px)}
+.hero p{color:#eadcf6;font-size:18px;max-width:640px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:-60px}
+@media(max-width:960px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;box-shadow:0 20px 40px -26px rgba(61,7,99,.45);position:relative}
+.card.feat{border-color:var(--p2)}
+.ribbon{position:absolute;top:-12px;left:18px;background:var(--g);color:var(--p);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.mode{font-size:13px;font-weight:700;color:var(--p2)}
+.card h2{font-size:22px;margin-top:4px}
+.price{font-size:36px;font-weight:800;color:var(--p);line-height:1.1;margin:6px 0 2px}
+.small{font-size:13.5px;color:var(--mut)}
+.dates{list-style:none;padding:0;margin:14px 0 16px;display:grid;gap:8px;flex:1}
+.dates li{background:var(--pl);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.dates li b{display:block;color:var(--p);font-size:15px}
+.dates li .next{display:inline-block;background:var(--g);color:var(--p);font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.dates li .hol{display:block;color:#9a3412;font-size:12.5px;font-weight:600;margin-top:2px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:12px 18px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;margin-top:8px}
+.btn-gold{background:var(--g);color:var(--p)}
+.btn-purple{background:var(--p2);color:#fff}
+.btn-wa{background:#25d366;color:#fff}
+.btn-line{background:#fff;color:var(--p2);border:2px solid var(--line)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+section{padding:50px 0}
+.perks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.perks span{background:var(--pl);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:14px;font-weight:700;color:var(--p2)}
+.how{max-width:760px;margin:0 auto}
+.how ol{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}
+.how li{display:flex;gap:12px;align-items:flex-start}
+.how li b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--p);color:var(--g);display:grid;place-items:center}
+.guar{display:flex;gap:14px;align-items:center;background:#fff8e6;border:1px dashed #e0a500;border-radius:16px;padding:16px;margin-top:18px}
+.guar i{flex:none;font-style:normal;width:56px;height:56px;border-radius:50%;background:var(--g);color:var(--p);display:grid;place-items:center;font-weight:800;font-size:12px;text-align:center;line-height:1.1}
+.wabox{background:var(--pl);border-radius:20px;padding:26px;text-align:center;max-width:760px;margin:0 auto}
+footer{background:#1a0329;color:#cdb9e0;padding:26px 0;font-size:14px;text-align:center}
+footer a{color:#fff}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(15,3,25,.7);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.on{display:flex}
+.box{background:#fff;border-radius:20px;max-width:480px;width:100%;padding:24px;max-height:94vh;overflow:auto;position:relative}
+.box h3{color:var(--p);font-size:22px;padding-right:30px}
+.x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:28px;cursor:pointer;color:var(--mut);width:44px;height:44px}
+.f{margin-bottom:12px}
+.f label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+.f input,.f select{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 13px;font-size:16px;font-family:inherit;background:#fff}
+.f input:focus,.f select:focus{outline:none;border-color:var(--p2)}
+.sum{background:var(--pl);border-radius:12px;padding:12px 14px;margin:6px 0 4px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.sum .t{font-weight:800;color:var(--p);font-size:18px;border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
+.err{color:#b3261e;font-weight:600;font-size:14px;margin-top:8px}
+.okc{width:60px;height:60px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:12px}
+.ref{background:var(--pl);border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0;overflow-wrap:anywhere}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="./">Onlinko <span>Academy</span></a><span style="font-size:14px;opacity:.85">Ogba, Lagos</span></div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="tick" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+    <h1>Your seat request is in!</h1>
+    <p>Here are the fees and the next class dates for each option. Pay now to secure your seat, or chat with us on WhatsApp if you have a question first.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="cards">
+    <!-- WEEKDAY -->
+    <div class="card feat">
+      <span class="ribbon">Most popular</span>
+      <span class="mode">Physical · Ogba, Lagos</span>
+      <h2>Weekday Implementation Programme</h2>
+      <div class="price" data-price="WEEKDAY"></div>
+      <span class="small">Monday to Friday · 5 days</span>
+      <ul class="dates" id="wdDates"></ul>
+      <button class="btn btn-gold" type="button" data-pay="WEEKDAY">Pay now &amp; secure my seat</button>
+      <a class="btn btn-line" data-wa="Weekday Implementation Programme" target="_blank" rel="noopener">Ask a question on WhatsApp</a>
+    </div>
+    <!-- WEEKEND -->
+    <div class="card">
+      <span class="mode">Physical · Ogba, Lagos</span>
+      <h2>Weekend Programme</h2>
+      <div class="price" data-price="WEEKEND"></div>
+      <span class="small">5 Saturdays · learn Saturday, apply during the week</span>
+      <ul class="dates" id="weDates"></ul>
+      <button class="btn btn-gold" type="button" data-pay="WEEKEND">Pay now &amp; secure my seat</button>
+      <a class="btn btn-line" data-wa="Weekend Programme" target="_blank" rel="noopener">Ask a question on WhatsApp</a>
+    </div>
+    <!-- ONLINE -->
+    <div class="card">
+      <span class="mode">Online</span>
+      <h2>Online Training</h2>
+      <div class="price" data-price="ONLINE"></div>
+      <span class="small">Learn from anywhere, at your own pace</span>
+      <ul class="dates"><li><b>Start any time</b>On our online learning platform, from your phone or laptop</li></ul>
+      <a class="btn btn-gold" id="onlineBtn" target="_blank" rel="noopener">Enrol in Online Training</a>
+      <a class="btn btn-line" data-wa="Online Training" target="_blank" rel="noopener">Ask a question on WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="perks"><span>✓ One-month mentorship</span><span>✓ Certificate of Completion</span><span>✓ Free Wi-Fi in physical classes</span><span>✓ Private WhatsApp support group</span><span>✓ 30-day content plan</span></div>
+
+  <section class="how">
+    <h2 style="text-align:center;color:var(--p)">What happens next</h2>
+    <ol>
+      <li><b>1</b><span><strong>Pay to secure your seat</strong> by bank transfer, USSD or card, right on this page. Seats are limited to 12 per class.</span></li>
+      <li><b>2</b><span><strong>We confirm on WhatsApp</strong> with your class details, address and what to bring.</span></li>
+      <li><b>3</b><span><strong>Attend, build and start getting customers</strong>, with one month of mentorship after the training.</span></li>
+    </ol>
+    <div class="guar"><i>Day 1<br>Promise</i><span>If after the first day you don't see real, practical value, you get your money back.</span></div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wabox">
+      <h2 style="color:var(--p)">Have a question before you pay?</h2>
+      <p class="small" style="font-size:15px">Chat with our team on WhatsApp. Mon–Fri 9am–7pm, Sat 12–6pm, Sun 1–5pm.</p>
+      <a class="btn btn-wa" data-wa="" target="_blank" rel="noopener" style="max-width:360px;margin:12px auto 0">Chat with us on WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Onlinko Ltd · Ajayi Road, Ogba, Lagos · WhatsApp <a href="https://wa.me/2347088866333" target="_blank" rel="noopener">0708 886 6333</a></div></footer>
+
+<a class="wa-float" data-wa="" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<!-- PAY MODAL -->
+<div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div id="payForm">
+      <h3 id="payTitle">Secure your seat</h3>
+      <p class="small" id="payProg" style="font-size:15px"></p>
+      <div class="f"><label for="pBatch">Choose your class date</label><select id="pBatch"></select></div>
+      <div class="f"><label for="pName">Full name</label><input id="pName" autocomplete="name"></div>
+      <div class="f"><label for="pEmail">Email</label><input id="pEmail" type="email" autocomplete="email" placeholder="Your receipt is sent here"></div>
+      <div class="f"><label for="pPhone">WhatsApp number</label><input id="pPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000"></div>
+      <div class="sum" id="pSum"></div>
+      <button class="btn btn-gold" type="button" id="payBtn">Pay now</button>
+      <p class="err" id="pErr" hidden></p>
+      <p class="small" style="text-align:center;margin-top:10px">🔒 Secure payment by Paystack: bank transfer, USSD or card.</p>
+    </div>
+    <div id="payOk" hidden>
+      <div class="okc" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      <h3 style="color:var(--ok)">Payment received. Your seat is secured!</h3>
+      <p id="okMsg"></p>
+      <div class="ref">Payment reference: <b id="okRef"></b></div>
+      <p class="small" style="font-size:15px">Tap below to send us your details on WhatsApp so we can add you to the class group and send the address and what to bring.</p>
+      <a class="btn btn-wa" id="okWa" target="_blank" rel="noopener">Send my details on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const naira=n=>'₦'+Number(n).toLocaleString('en-NG');
+$('#yr').textContent=new Date().getFullYear();
+
+// Lead: count once, only for people who came from the form
+try{ if(sessionStorage.getItem('onlinko_lead')==='1'){ sessionStorage.removeItem('onlinko_lead'); track('Lead',{content_name:'Training seat request'},{eventID:'lead-'+Date.now()}); } }catch(x){}
+
+// ---------- dates (worked out in Lagos time) ----------
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12));};
+const iso=d=>d.toISOString().slice(0,10);
+const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x;};
+const lagosToday=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Lagos',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return D(p);};
+const fmt=(d,o)=>d.toLocaleDateString('en-GB',Object.assign({timeZone:'UTC'},o));
+const dayMonth=d=>fmt(d,{weekday:'short',day:'numeric',month:'short'});
+const today=lagosToday();
+const holidaysIn=(a,b)=>Object.keys(CONFIG.HOLIDAYS).filter(k=>{const h=D(k);return h>=a&&h<=b;}).map(k=>CONFIG.HOLIDAYS[k]+' ('+fmt(D(k),{day:'numeric',month:'short'})+')');
+
+function weekdayClasses(n){
+  const out=[]; const first=D(CONFIG.WEEKDAY_FIRST_DATE);
+  let y=today.getUTCFullYear(), m=today.getUTCMonth();
+  if(first>today){y=first.getUTCFullYear();m=first.getUTCMonth();}
+  for(let k=0;k<36&&out.length<n;k++){
+    const mm=(m+k)%12, yy=y+Math.floor((m+k)/12);
+    const firstMon=(()=>{let d=new Date(Date.UTC(yy,mm,1,12));while(d.getUTCDay()!==1)d=add(d,1);return d;})();
+    const lastDay=new Date(Date.UTC(yy,mm+1,0,12));
+    let lastMon=new Date(lastDay);while(lastMon.getUTCDay()!==1)lastMon=add(lastMon,-1);
+    if(add(lastMon,4)>lastDay)lastMon=add(lastMon,-7);
+    for(const s of [firstMon,lastMon]){
+      if(s<first||s<today||CONFIG.WEEKDAY_SKIP.includes(iso(s))||out.some(o=>iso(o.start)===iso(s)))continue;
+      if(out.length<n)out.push({start:s,end:add(s,4)});
+    }
+  }
+  return out;
+}
+function weekendClasses(n){
+  const out=[]; let start=D(CONFIG.WEEKEND_FIRST_DATE);
+  for(let k=0;k<40&&out.length<n;k++){
+    const sats=[]; let d=new Date(start);
+    while(sats.length<5){ if(!CONFIG.WEEKEND_SKIP.includes(iso(d)))sats.push(new Date(d)); d=add(d,7); }
+    if(sats[0]>=today)out.push({start:sats[0],end:sats[4],sats});
+    start=add(sats[4],7*(1+CONFIG.WEEKEND_GAP));
+    while(CONFIG.WEEKEND_SKIP.includes(iso(start)))start=add(start,7);
+  }
+  return out;
+}
+const wd=weekdayClasses(CONFIG.WEEKDAY_SHOW), we=weekendClasses(CONFIG.WEEKEND_SHOW);
+const wdLabel=c=>`${dayMonth(c.start)} – ${dayMonth(c.end)} ${c.end.getUTCFullYear()}`;
+const weLabel=c=>`Starts ${dayMonth(c.start)} ${c.start.getUTCFullYear()}`;
+const weSats=c=>c.sats.map(s=>fmt(s,{day:'numeric',month:'short'})).join(' · ');
+
+$('#wdDates').innerHTML=wd.map((c,i)=>{const h=holidaysIn(c.start,c.end);return `<li><b>${wdLabel(c)}${i===0?'<span class="next">NEXT CLASS</span>':''}</b>Monday to Friday${h.length?`<span class="hol">Note: ${h.join(', ')} ${h.length>1?'fall':'falls'} in this week. We'll confirm the schedule on WhatsApp.</span>`:''}</li>`;}).join('')||'<li><b>New dates coming soon</b>Chat with us on WhatsApp</li>';
+$('#weDates').innerHTML=we.map((c,i)=>{const h=holidaysIn(c.start,c.end).filter(x=>!/election/i.test(x));return `<li><b>${weLabel(c)}${i===0?'<span class="next">NEXT CLASS</span>':''}</b>${weSats(c)}${h.length?`<span class="hol">Note: ${h.join(', ')} ${h.length>1?'fall':'falls'} in this period. We'll confirm on WhatsApp.</span>`:''}</li>`;}).join('')||'<li><b>New dates coming soon</b>Chat with us on WhatsApp</li>';
+
+// ---------- prices, links ----------
+$$('[data-price]').forEach(e=>e.textContent=naira(CONFIG['PRICE_'+e.dataset.price]));
+$('#onlineBtn').href=CONFIG.ONLINE_LINK;
+$('#onlineBtn').addEventListener('click',()=>track('InitiateCheckout',{content_name:'Online Training',value:CONFIG.PRICE_ONLINE,currency:'NGN'}));
+const waLink=t=>'https://wa.me/'+CONFIG.WHATSAPP+'?text='+encodeURIComponent(t);
+$$('[data-wa]').forEach(a=>{const p=a.dataset.wa;a.href=waLink(p?`Hello Onlinko Academy, I just filled the form on your website. I have a question about the ${p}.`:'Hello Onlinko Academy, I just filled the form on your website and I have a question about the training.');a.addEventListener('click',()=>track('Contact'));});
+
+// ---------- payment ----------
+function fee(n){ if(!CONFIG.PASS_FEE_TO_BUYER) return 0; let f=n*0.015+(n>=2500?100:0); f=Math.min(f,2000); return Math.ceil(f*1.075); }
+const PROG={WEEKDAY:{name:'Weekday Implementation Programme (Ogba)',list:wd,label:wdLabel},WEEKEND:{name:'Weekend Programme, 5 Saturdays (Ogba)',list:we,label:c=>weLabel(c)+' ('+weSats(c)+')'}};
+let cur=null;
+function openPay(key){
+  cur=key; const p=PROG[key], price=CONFIG['PRICE_'+key], f=fee(price);
+  $('#payProg').textContent=p.name;
+  $('#pBatch').innerHTML=p.list.map((c,i)=>`<option value="${i}">${p.label(c)}</option>`).join('')+'<option value="later">I\'ll choose a date later (we\'ll confirm on WhatsApp)</option>';
+  $('#pSum').innerHTML=`<div><span>Training fee</span><span>${naira(price)}</span></div>`+(f?`<div><span>Paystack fee</span><span>${naira(f)}</span></div>`:'')+`<div class="t"><span>Total</span><span>${naira(price+f)}</span></div>`;
+  $('#payBtn').textContent='Pay '+naira(price+f);
+  $('#payForm').hidden=false; $('#payOk').hidden=true; $('#pErr').hidden=true;
+  $('#payModal').classList.add('on'); setTimeout(()=>$('#pBatch').focus(),50);
+  track('InitiateCheckout',{content_name:p.name,value:price,currency:'NGN'});
+}
+$$('[data-pay]').forEach(b=>b.addEventListener('click',()=>openPay(b.dataset.pay)));
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>$('#payModal').classList.remove('on')));
+$('#payModal').addEventListener('click',e=>{if(e.target.id==='payModal')$('#payModal').classList.remove('on');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#payModal').classList.remove('on');});
+const normPhone=v=>{let d=(v||'').replace(/\D/g,'');if(d.startsWith('234'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d.length===10?'+234'+d:null;};
+const err=m=>{$('#pErr').textContent=m;$('#pErr').hidden=!m;};
+
+$('#payBtn').addEventListener('click',()=>{
+  const name=$('#pName').value.trim(), email=$('#pEmail').value.trim(), ph=normPhone($('#pPhone').value);
+  if(name.length<3)return err('Please enter your full name.');
+  if(!/^\S+@\S+\.\S+$/.test(email))return err('Please enter a valid email address.');
+  if(!ph)return err('Please enter a valid Nigerian WhatsApp number.');
+  err('');
+  if(typeof PaystackPop==='undefined')return err('Payment could not load. Check your internet connection and refresh the page.');
+  const p=PROG[cur], price=CONFIG['PRICE_'+cur], total=price+fee(price);
+  const bi=$('#pBatch').value, batch=bi==='later'?'To be confirmed':p.label(p.list[+bi]);
+  const btn=$('#payBtn'); btn.disabled=true;
+  new PaystackPop().newTransaction({
+    key:CONFIG.PAYSTACK_PUBLIC_KEY, email, amount:Math.round(total*100), currency:'NGN',
+    metadata:{programme:p.name,batch,custom_fields:[
+      {display_name:'Name',variable_name:'name',value:name},
+      {display_name:'WhatsApp',variable_name:'whatsapp',value:ph},
+      {display_name:'Programme',variable_name:'programme',value:p.name},
+      {display_name:'Class date',variable_name:'class_date',value:batch}]},
+    onSuccess:t=>{
+      btn.disabled=false;
+      let seen=false; try{seen=localStorage.getItem('px_'+t.reference)==='1';}catch(x){}
+      if(!seen){track('Purchase',{value:total,currency:'NGN',content_name:p.name},{eventID:t.reference});try{localStorage.setItem('px_'+t.reference,'1');}catch(x){}}
+      $('#okMsg').textContent=`Thank you, ${name.split(' ')[0]}! You paid ${naira(total)} for the ${p.name}. Class date: ${batch}. Paystack has emailed your receipt.`;
+      $('#okRef').textContent=t.reference;
+      $('#okWa').href=waLink(`Hello Onlinko Academy, I just paid for the training.\nName: ${name}\nWhatsApp: ${ph}\nEmail: ${email}\nProgramme: ${p.name}\nClass date: ${batch}\nPayment ref: ${t.reference}`);
+      $('#payForm').hidden=true; $('#payOk').hidden=false;
+    },
+    onCancel:()=>{btn.disabled=false;},
+    onError:e=>{btn.disabled=false;err('Payment error: '+((e&&e.message)||'please try again.'));}
+  });
+});
+})();
+</script>
+</body>
+</html>
